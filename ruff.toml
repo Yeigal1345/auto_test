@@ -1,0 +1,28 @@
+# E:\共享区\pywinauto_proj\ruff.toml
+
+# 1. 放宽行宽限制（默认是88，太短了，改成120或150舒服很多）
+line-length = 120
+
+# 2. 目标 Python 版本
+target-version = "py310"
+
+# 3. 忽略某些过于严格的规则
+[lint]
+# 只检查基础错误（E, F），不检查复杂的代码风格（如命名规范 N、文档字符串 D 等）
+select = ["E", "F"]
+
+# 明确忽略的规则
+ignore = [
+    "E501", # 忽略行太长（虽然上面设了120，但偶尔超一点也不想报错）
+    "F401", # 忽略“导入了但未使用”的警告（方便你临时测试）
+    "E741", # 忽略变量名太简单（比如 l, I, O）
+    "W291", # 忽略行尾空格
+    "W293", # 忽略空行有空格
+]
+
+[format]
+# 4. 格式化风格放宽
+quote-style = "double"           # 统一用双引号，不要强制单引号
+indent-style = "space"           # 用空格缩进
+skip-magic-trailing-comma = true # 禁止因为末尾逗号而强制拆行
+line-ending = "auto"             # 自动适应 Windows 换行符
